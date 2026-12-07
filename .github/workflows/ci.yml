@@ -159,7 +159,7 @@ jobs:
     needs: [ docs ]
     steps:
       - name: "Deploy the stable documentation"
-        uses: ansys/actions/doc-deploy-dev@5a91d7c2c4da2e86f2b3b62ba62daad189a6b77c # v11.2.0
+        uses: ansys/actions/doc-deploy-dev@06390ed64756cfc992121a6d6626a811e352c0e9 # v11.2.1
         with:
           doc-artifact-name: "ansys-api-fluent-docs"
           cname: ${{ env.DOCUMENTATION_CNAME }}
@@ -183,7 +183,7 @@ jobs:
           path: ansys-api-fluent-artifacts
 
       - name: Release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           generate_release_notes: true
           files: |
