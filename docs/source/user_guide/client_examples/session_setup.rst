@@ -45,7 +45,12 @@ before sending any other RPCs.
        health_pb2.HealthCheckRequest(service=""),
        metadata=metadata,
    )
-   print(health_response.status)  # -> HealthCheckResponse.SERVING_STATUS_SERVING
+   print(
+       health_response.status
+       == health_pb2.HealthCheckResponse.SERVING_STATUS_SERVING
+   )  # -> True
+   print(health_pb2.HealthCheckResponse.ServingStatus.Name(health_response.status))
+   # -> SERVING_STATUS_SERVING
 
    # Check by fully-qualified service name.
    health_response = health_stub.Check(
@@ -54,8 +59,7 @@ before sending any other RPCs.
        ),
        metadata=metadata,
    )
-   status_enum = health_pb2.HealthCheckResponse.DESCRIPTOR.fields_by_name["status"].enum_type
-   print(status_enum.values_by_number[health_response.status].name)
+   print(health_pb2.HealthCheckResponse.ServingStatus.Name(health_response.status))
    # -> SERVING_STATUS_SERVING
 
    # Repeated calls must all return the same status.
